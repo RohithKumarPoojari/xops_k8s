@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-boot-deployment
+  labels:
+    app: spring-boot
+
+spec:
+  replicas: 3
+  selector: # this selector is used to find the pods that belong to this deployment
+    matchLabels: # the labels that the pods must have to be selected by this deployment
+      app: spring-boot # this must match the labels in the pod template
+  
+  template:
+    metadata:
+      labels:
+        app: spring-boot # pod template: this label is used to identify the pod by deployment
+    spec:
+      containers:
+      - name: spring-boot
+        image: shiva1415/docker-practice:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9000
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu : "500m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
